@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial;padding:20px}
+.container{max-width:650px;margin:auto}
+header{text-align:center;padding:20px}
+h1{color:#a78bfa}
+.panel{background:#151d33;padding:20px;border-radius:16px;margin:15px 0}
+label{display:block;margin:16px 0 8px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #394765;background:#0d1529;color:white;font-size:15px}
+textarea{height:110px}
+button{width:100%;padding:15px;margin-top:20px;background:#8058ed;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold}
+.scene{background:#202b45;padding:14px;border-radius:10px;margin:12px 0}
+.small{color:#aab1c5;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div style="font-size:40px">🎬</div>
+<h1>MY AI VIDEO STUDIO</h1>
+<p>Your personal video creator</p>
+</header>
+
+<div class="panel">
+<h2>✨ Create your video</h2>
+
+<label>Enter your story or topic</label>
+<textarea id="topic" placeholder="Example: The mysterious village of Kuldhara in India..."></textarea>
+
+<label>Select language</label>
+<select id="language">
+<option>English</option>
+<option>Hindi</option>
+<option>Spanish</option>
+<option>French</option>
+<option>German</option>
+<option>Arabic</option>
+<option>Portuguese</option>
+<option>Japanese</option>
+<option>Korean</option>
+<option>Chinese</option>
+<option>Russian</option>
+<option>Bengali</option>
+<option>Urdu</option>
+<option>Indonesian</option>
+<option>Turkish</option>
+<option>Italian</option>
+</select>
+
+<label>Video duration</label>
+<select id="duration">
+<option value="60">1 minute</option>
+<option value="90">1 minute 30 seconds</option>
+<option value="120">2 minutes</option>
+</select>
+
+<label>Video style</label>
+<select id="style">
+<option>Cinematic realistic</option>
+<option>3D animation</option>
+<option>Cartoon</option>
+<option>Historical documentary</option>
+<option>Horror and mystery</option>
+<option>Educational</option>
+<option>Fantasy</option>
+</select>
+
+<label>Video format</label>
+<select id="format">
+<option>Vertical 9:16 (YouTube Shorts)</option>
+<option>Horizontal 16:9</option>
+</select>
+
+<button onclick="generate()">Generate storyboard</button>
+<p class="small">First prototype: creates a storyboard. AI video generation will be added later.</p>
+</div>
+
+<div class="panel" id="result" style="display:none">
+<h2>Your storyboard</h2>
+<div id="output"></div>
+<button onclick="copyStory()">Copy storyboard</button>
+</div>
+</div>
+
+<script>
+let storyboard="";
+
+function generate(){
+const topic=document.getElementById("topic").value.trim();
+const language=document.getElementById("language").value;
+const duration=Number(document.getElementById("duration").value);
+const style=document.getElementById("style").value;
+const format=document.getElementById("format").value;
+
+if(!topic){alert("Please enter a topic!");return;}
+
+const count=duration===60?4:duration===90?5:6;
+const output=document.getElementById("output");
+output.innerHTML="";
+
+storyboard="Topic: "+topic+"\nLanguage: "+language+"\nStyle: "+style+"\n";
+
+for(let i=1;i<=count;i++){
+let scene="Scene "+i+": Develop the topic '"+topic+"' into part "+i+". Create narration in "+language+" using a "+style+" style.";
+storyboard+="\n"+scene;
+
+let div=document.createElement("div");
+div.className="scene";
+let heading=document.createElement("b");
+heading.textContent="Scene "+i;
+let paragraph=document.createElement("p");
+paragraph.textContent=scene;
+div.appendChild(heading);
+div.appendChild(paragraph);
+output.appendChild(div);
+}
+
+document.getElementById("result").style.display="block";
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function copyStory(){
+if(!storyboard)return;
+if(navigator.clipboard){
+navigator.clipboard.writeText(storyboard)
+.then(()=>alert("Copied!"))
+.catch(()=>alert("Copy unavailable. Select the text manually."));
+}else{
+alert("Copy unavailable. Select the storyboard manually.");
+}
+}
+</script>
+</body>
+</html>
